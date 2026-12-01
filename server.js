@@ -17,7 +17,8 @@ const tpl = require('./lib/templates');
 const PORT = process.env.PORT || 3000;
 const POULTON_EMAIL = process.env.POULTON_EMAIL || 'info@poultonconsults.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+// Stable signing secret: SESSION_SECRET if set, otherwise derived from the (private) database URL
+const SECRET = process.env.SESSION_SECRET || crypto.createHash('sha256').update('pc-tracker:' + (process.env.DATABASE_URL || '')).digest('hex');
 const FOLLOWUP_DAYS = Number(process.env.FOLLOWUP_DAYS || 7);
 const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
 const ALLOWED = (process.env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim()).filter(Boolean);
