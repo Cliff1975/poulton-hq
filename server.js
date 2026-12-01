@@ -24,10 +24,17 @@ const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
 const ALLOWED = (process.env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim()).filter(Boolean);
 
 if (!process.env.DATABASE_URL) { console.error('DATABASE_URL is required'); process.exit(1); }
+// Render's Internal Database URL (host like dpg-xxxx-a, no dots) and localhost use plain connections;
+// the External URL (…render.com) needs SSL.
+const dbHost = (() => { try { return new URL(process.env.DATABASE_URL).hostname; } catch (e) { return ''; } })();
+const useSSL = process.env.PGSSL === 'on' || (process.env.PGSSL !== 'off' && dbHost.includes('.') && !/^(localhost|127\.0\.0\.1)$/.test(dbHost));
+console.log(`Database host: ${dbHost.split('.')[0] || '(unparsable URL)'} · SSL ${useSSL ? 'on' : 'off'}`);
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL) || process.env.PGSSL === 'off' ? false : { rejectUnauthorized: false }
+  ssl: useSSL ? { rejectUnauthorized: false } : false,
+  connectionTimeoutMillis: 15000
 });
+pool.on('error', e => console.error('DB pool error', e.message));
 const q = (sql, params) => pool.query(sql, params);
 
 const STATUSES = ['Sent to partner', 'Awaiting partner email', 'Email not sent', 'Partner in contact', 'Meeting booked', 'Won', 'Not proceeding', 'Closed'];
