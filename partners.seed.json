@@ -1,9 +1,9 @@
 [
   { "key": "kidsology", "name": "Kidsology", "code": "KID", "email": "info@kidsology.ae", "brand_color": "#1d3163" },
-  { "key": "zpd", "name": "Z PD", "code": "ZPD", "email": "" },
-  { "key": "cogniasal", "name": "Cogniasal", "code": "COG", "email": "" },
-  { "key": "fantasia", "name": "Fantasia", "code": "FAN", "email": "" },
+  { "key": "zpd", "name": "Z PD", "code": "ZPD", "email": "zen@zenpd.ae" },
+  { "key": "cogniasal", "name": "Cogniasal", "code": "COG", "email": "gaurav.president@cogniasal.co" },
+  { "key": "fantasia", "name": "Fantasia", "code": "FAN", "email": "ericlalta@fantasiadxb.com" },
   { "key": "oryxsky", "name": "OryxSky Education", "code": "ORX", "email": "info@oryxsky.com" },
-  { "key": "careertomorrow", "name": "Career of Tomorrow", "code": "COT", "email": "" },
+  { "key": "careertomorrow", "name": "Career of Tomorrow", "code": "COT", "email": "kristinavaneva@hotmail.com" },
   { "key": "stella", "name": "Stella Leisure", "code": "STL", "email": "enquiries@stellaleisure.com" }
 ]

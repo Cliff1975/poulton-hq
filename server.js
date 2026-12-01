@@ -69,6 +69,8 @@ async function migrate() {
   for (const p of seed) {
     await q(`INSERT INTO partners(key,name,code,email,cc,brand_color) VALUES($1,$2,$3,$4,$5,$6)
              ON CONFLICT (key) DO NOTHING`, [p.key, p.name, p.code, p.email || '', p.cc || '', p.brand_color || '']);
+    // Fill in a partner email from the seed only if it is still blank (never overwrites dashboard edits)
+    if (p.email) await q(`UPDATE partners SET email=$2 WHERE key=$1 AND COALESCE(email,'')=''`, [p.key, p.email]);
   }
 }
 const logEvent = (id, type, detail) => q('INSERT INTO events(referral_id,type,detail) VALUES($1,$2,$3)', [id, type, detail || '']);
