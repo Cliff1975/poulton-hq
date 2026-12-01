@@ -194,7 +194,7 @@ const api=async(u,o={})=>{const r=await fetch('/api/admin'+u,{headers:{'Content-
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)};
 const fmt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Dubai'}):'';
 const fmtT=d=>d?new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'}):'';
-const pillCls=s=>({'Sent to partner':'sent','Awaiting partner email':'await','Partner in contact':'contact','Meeting booked':'meet','Won':'won','Not proceeding':'lost','Closed':'lost','Received by Poulton':'recv'}[s]||'');
+const pillCls=s=>({'Sent to partner':'sent','Awaiting partner email':'await','Email not sent':'await','Partner in contact':'contact','Meeting booked':'meet','Won':'won','Not proceeding':'lost','Closed':'lost','Received by Poulton':'recv'}[s]||'');
 const name=r=>[r.first_name,r.last_name].filter(Boolean).join(' ');
 function fuText(r){
   if(r.direction!=='outbound') return '<span class="muted">—</span>';
@@ -211,7 +211,7 @@ $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('o
 async function load(){
   [META,REFS,PARTNERS]=await Promise.all([api('/meta'),api('/referrals'),api('/partners')]);
   $$('.fuDays').forEach(e=>e.textContent=META.followupDays); $('#pEmail').textContent=META.poultonEmail;
-  if(/TEST MODE/.test(META.mailer)){ $('#mailBanner').textContent='Email is not connected yet: referrals are being saved but no emails are going out. Add RESEND_API_KEY (or SMTP settings) in Render, then redeploy.'; $('#mailBanner').classList.remove('hide'); }
+  if(/TEST MODE|NOT CONFIGURED/.test(META.mailer)){ $('#mailBanner').textContent='Email is not connected yet: referrals are being saved but no emails are going out. Website enquiries are still reaching your inbox through the backup. Add the SMTP settings in Render to switch email on.'; $('#mailBanner').classList.remove('hide'); }
   const pOpts=PARTNERS.map(p=>`<option value="${esc(p.key)}">${esc(p.name)}</option>`).join('');
   const keep=$('#fp').value; $('#fp').innerHTML='<option value="">All partners</option>'+pOpts; $('#fp').value=keep;
   $('#mPartner').innerHTML='<option value="">Choose a partner…</option>'+PARTNERS.filter(p=>p.active).map(p=>`<option value="${esc(p.key)}">${esc(p.name)}${p.email?'':' (no email yet)'}</option>`).join('');
@@ -258,7 +258,7 @@ async function openDrawer(id){
     <label class="f">Private notes</label><textarea class="in" id="dNotes">${esc(r.notes)}</textarea>
     <div class="acts"><button class="btn gold" id="dSave">Save</button>
       ${r.direction==='outbound'?'<button class="btn line" id="dFuNow">Send follow-up now</button>':''}
-      <button class="btn line" id="dResend">${r.status==='Awaiting partner email'?'Send to partner':'Re-send email'}</button>
+      <button class="btn line" id="dResend">${['Awaiting partner email','Email not sent'].includes(r.status)?'Send to partner':'Re-send email'}</button>
       <button class="btn red" id="dDel">Delete</button></div>
     ${r.email_error?`<div class="banner">Last email error: ${esc(r.email_error)}</div>`:''}
     <h3 style="font-size:17px;margin-top:10px">History</h3><div class="tl" id="dTl"><div class="muted">Loading…</div></div>`;

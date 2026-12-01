@@ -29,7 +29,7 @@ const pool = new Pool({
 });
 const q = (sql, params) => pool.query(sql, params);
 
-const STATUSES = ['Sent to partner', 'Awaiting partner email', 'Partner in contact', 'Meeting booked', 'Won', 'Not proceeding', 'Closed'];
+const STATUSES = ['Sent to partner', 'Awaiting partner email', 'Email not sent', 'Partner in contact', 'Meeting booked', 'Won', 'Not proceeding', 'Closed'];
 const OPEN_FOR_FOLLOWUP = ['Sent to partner'];
 
 /* ───────────── Database ───────────── */
@@ -168,7 +168,7 @@ async function createReferral(input, opts = {}) {
       await logEvent(row.id, 'email', `Emailed to ${to.join(', ')}${cc.length ? ' (cc ' + cc.join(', ') + ')' : ''}`);
     } catch (e) {
       console.error('email failed', e);
-      await q(`UPDATE referrals SET email_error=$2 WHERE id=$1`, [row.id, e.message.slice(0, 500)]);
+      await q(`UPDATE referrals SET email_error=$2, status=CASE WHEN direction='outbound' THEN 'Email not sent' ELSE status END WHERE id=$1`, [row.id, e.message.slice(0, 500)]);
       await logEvent(row.id, 'error', 'Email failed: ' + e.message);
       const err = new Error('saved-but-email-failed'); err.ref = ref; throw err;
     }
@@ -231,7 +231,8 @@ app.post('/api/referrals', cors, rateLimit, async (req, res) => {
     const r = await createReferral(input);
     res.json({ success: true, ref: r.ref });
   } catch (e) {
-    if (e.message === 'saved-but-email-failed') return res.json({ success: true, ref: e.ref, queued: true });
+    // Logged, but email could not be sent: tell the website to use its inbox backup so no lead is lost
+    if (e.message === 'saved-but-email-failed') return res.status(502).json({ success: false, logged: true, ref: e.ref, message: 'Email unavailable' });
     res.status(e.status || 500).json({ success: false, message: e.status ? e.message : 'Server error' });
   }
 });
@@ -305,7 +306,7 @@ admin.post('/referrals/:id/resend', async (req, res) => {
   try {
     const { to, cc } = await sendReferralEmails(r, partner);
     const toPartner = r.direction === 'inbound' || emailList(partner && partner.email).length > 0;
-    await q(`UPDATE referrals SET partner_emailed=$2, sent_at=now(), email_error='', status=CASE WHEN status='Awaiting partner email' AND $2 THEN 'Sent to partner' ELSE status END, updated_at=now() WHERE id=$1`, [r.id, toPartner]);
+    await q(`UPDATE referrals SET partner_emailed=$2, sent_at=now(), email_error='', status=CASE WHEN status IN ('Awaiting partner email','Email not sent') AND $2 THEN 'Sent to partner' ELSE status END, updated_at=now() WHERE id=$1`, [r.id, toPartner]);
     await logEvent(r.id, 'email', `Re-sent to ${to.join(', ')}${cc.length ? ' (cc ' + cc.join(', ') + ')' : ''}`);
     res.json({ ok: true });
   } catch (e) { await logEvent(r.id, 'error', 'Re-send failed: ' + e.message); res.status(500).json({ error: e.message }); }
