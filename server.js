@@ -101,7 +101,7 @@ async function sendReferralEmails(r, partner, opts = {}) {
     // Enquiry from a partner's website about Poulton services: to Cliff, partner in copy
     to = [POULTON_EMAIL];
     cc = partner ? emailList(partner.email).concat(emailList(partner.cc)) : [];
-    subject = `New enquiry via ${r.partner_name}: ${r.interest} (${r.ref})`;
+    subject = `Referred by ${r.partner_name}: ${r.interest} (${r.ref})`;
     ({ html, text } = tpl.inboundEmail(r));
   } else if (r.source === 'manual' && opts.introBody) {
     to = [r.email].filter(isEmail).concat(emailList(partner && partner.email));
@@ -215,6 +215,17 @@ app.use('/img', express.static(path.join(__dirname, 'public/img'), { maxAge: '7d
 app.get('/widget.js', (req, res) => {
   res.type('application/javascript').set('Cache-Control', 'public, max-age=600')
     .sendFile(path.join(__dirname, 'public/widget.js'));
+});
+
+app.get('/card.js', (req, res) => {
+  res.type('application/javascript').set('Cache-Control', 'public, max-age=600')
+    .sendFile(path.join(__dirname, 'public/card.js'));
+});
+/* Poulton services page for a partner's website (e.g. /p/kidsology) */
+app.get('/p/:partner', (req, res) => {
+  const key = String(req.params.partner || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const file = path.join(__dirname, 'public/partner-pages', key + '.html');
+  res.sendFile(file, err => { if (err) res.status(404).send(tpl.page('Not found', 'This page is not available.')); });
 });
 
 /* Public: list active partners (name only — used by website to label forms) */

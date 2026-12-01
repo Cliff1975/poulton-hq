@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Poulton Consultancy | Partner of Kidsology</title>
+<meta name="description" content="Poulton Consultancy, Kidsology's partner in Dubai: school trips, 12-week student career pathways, corporate activities and school sponsorship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b900:#1a3a5c;--b700:#2c4f73;--b500:#4a6785;--gold:#c8aa6e;--gold-l:#d4be7f;--white:#fff;--off:#f8f9fa;--text:#2d3748;--sh:0 4px 15px rgba(0,0,0,.1);--shh:0 8px 25px rgba(0,0,0,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:var(--text);background:transparent;line-height:1.6;padding:8px}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img{max-width:100%}
+.pp-panel{max-width:1180px;margin:0 auto;background:var(--white);border:1px solid #e7e5df;border-top:4px solid var(--gold);border-radius:16px;padding:26px 24px;box-shadow:var(--sh);min-width:0}
+.pc-banner{position:relative;margin:-26px -24px 22px;border-radius:12px 12px 0 0;overflow:hidden;background:var(--b900)}
+.pc-banner img.bg{display:block;width:100%;height:clamp(170px,26vw,300px);object-fit:cover;object-position:50% 45%}
+.pc-banner .logo{position:absolute;left:18px;bottom:16px;background:#fff;border:2px solid var(--gold);border-radius:10px;padding:6px 10px;box-shadow:var(--sh)}
+.pc-banner .logo img{display:block;height:clamp(30px,4.5vw,44px);width:auto}
+.pc-banner .ref{position:absolute;left:14px;top:14px;background:var(--b900);color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:6px 12px;border-radius:20px;border:1px solid var(--gold)}
+.pp-head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;justify-content:space-between}
+.pp-id{display:flex;align-items:center;gap:14px;min-width:0}
+.pp-mark{flex:0 0 60px;width:60px;height:60px;border-radius:12px;background:var(--b900);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem}
+h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;color:var(--b900);line-height:1.2}
+h2 .em{font-style:italic;color:#a8884a}
+.pp-loc{font-size:.85rem;color:var(--b500)}
+.pp-tag{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600;color:var(--b900);background:#f3ecdd;padding:4px 10px;border-radius:12px}
+.pp-intro{flex:1 1 320px;min-width:0;color:var(--b500);font-size:.97rem}
+.pp-offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:22px}
+.pp-offer{background:var(--off);border:1px solid #e7e5df;border-radius:14px;padding:0 18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pp-offer:hover{transform:translateY(-3px);box-shadow:var(--shh)}
+.pp-offer img{display:block;width:calc(100% + 36px);max-width:none;margin:0 -18px 4px;height:clamp(150px,16vw,190px);object-fit:cover;background:#e6e9ee}
+.pp-offer h3{font-size:1.05rem;color:var(--b900);line-height:1.3;font-weight:700}
+.pp-offer p{color:var(--b500);font-size:.92rem;flex-grow:1}
+.pc-sub{color:var(--gold);font-weight:700;font-size:.85rem;margin-top:-6px}
+.pc-icon{display:flex;align-items:center;justify-content:center;margin:0 -18px 4px;height:clamp(150px,16vw,190px);background:var(--b900);color:var(--gold)}
+.pc-icon svg{width:64px;height:64px}
+@media(max-width:600px){.pc-icon{margin:0 -16px 4px}}
+.pp-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px 18px;border-radius:25px;font-family:inherit;font-weight:700;font-size:.9rem;border:none;cursor:pointer;background:var(--gold);color:var(--b900);box-shadow:0 4px 14px rgba(200,170,110,.3);transition:transform .2s,box-shadow .2s,background .2s;text-decoration:none}
+.pp-btn:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 22px rgba(200,170,110,.4)}
+.pp-btn:focus-visible{outline:3px solid var(--b900);outline-offset:3px}
+.pp-btn-line{background:transparent;color:var(--b700);border:2px solid var(--b700);box-shadow:none;min-height:42px;padding:6px 16px;font-size:.85rem}
+.pp-btn-line:hover{background:var(--b700);color:var(--white);box-shadow:none}
+.pp-contact{margin-top:20px;background:var(--off);border:1px solid #e7e5df;border-left:4px solid var(--gold);border-radius:12px;padding:18px 20px;font-size:.95rem;color:var(--b500)}
+.pp-contact h3,.pp-form h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--b900);margin-bottom:6px}
+.pp-contact a,.pp-faq a{color:var(--b700);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.pp-faq{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.pp-faq details{border:1px solid #e7e5df;border-radius:12px;padding:0 16px;background:var(--white)}
+.pp-faq summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:600;color:var(--b900);font-size:.95rem}
+.pp-faq details p{padding:0 0 14px;color:var(--b500);font-size:.92rem}
+.pp-general{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.9rem;color:var(--b500)}
+.pp-dl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+/* Enquiry form (opens in place, works inside an embed frame) */
+.pp-form{display:none;margin-top:22px;border:1px solid #e7e5df;border-radius:14px;overflow:hidden;scroll-margin-top:12px}
+.pp-form.open{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ef-head{background:var(--b900);color:#fff;padding:18px 20px;border-bottom:3px solid var(--gold);display:flex;gap:12px;align-items:flex-start}
+.ef-head h3{color:#fff;margin:0}
+.ef-head p{font-size:.85rem;color:#d7dfe8;margin-top:2px}
+.ef-x{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;width:36px;height:36px;border-radius:8px;font-size:20px;cursor:pointer;flex-shrink:0}
+.ef-body{padding:18px 20px 20px;background:#fff}
+.ef-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.ef-row{grid-template-columns:1fr}}
+.ef-group{margin-bottom:12px}
+.ef-group label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--b900);margin-bottom:5px}
+.ef-group input,.ef-group select,.ef-group textarea{width:100%;font-family:inherit;font-size:16px;padding:11px 13px;border:1.5px solid #e2dccb;border-radius:10px;background:var(--off);color:var(--text);-webkit-appearance:none;appearance:none}
+.ef-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8aa6e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.ef-group input:focus,.ef-group select:focus,.ef-group textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,170,110,.15);background:#fff}
+.ef-group textarea{min-height:96px;resize:vertical}
+.ef-group input.bad,.ef-group select.bad{border-color:#dc3545}
+.ef-submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
+.ef-submit{background:var(--b900);color:#fff;border:0;border-radius:25px;padding:13px 26px;font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;min-height:46px}
+.ef-submit:hover{background:var(--b700)}.ef-submit[disabled]{opacity:.6;cursor:wait}
+.ef-note{font-size:.8rem;color:var(--b500)}
+.ef-err{color:#c53030;font-size:.88rem;margin-top:8px;min-height:1em}
+.ef-success{display:none;text-align:center;padding:26px 16px}
+.ef-success .ic{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--b900);font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.ef-success h4{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--b900);margin-bottom:6px}
+.ef-success p{color:var(--b500);font-size:.95rem;margin-bottom:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+@media(max-width:600px){.pp-panel{padding:22px 16px}.pc-banner{margin:-22px -16px 18px}.pp-offer{padding:0 16px 18px}.pp-offer img{width:calc(100% + 32px);margin:0 -16px 4px}.pp-dl{margin-left:0}}
+@media print{
+  body{padding:0}.pp-panel{box-shadow:none;border:0}.pp-btn,.pp-btns,.pp-general,.pp-form,.pc-banner .ref{display:none!important}
+  .pp-faq details{border:0}.pp-faq details p{display:block}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pp-offer{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<article class="pp-panel" id="pp-poulton">
+  <div class="pc-banner">
+    <img class="bg" src="https://static.wixstatic.com/media/4b34b9_0920be26563f447a9c8c3e622c25c252~mv2.jpg/v1/fill/w_1800,h_560,al_c,q_85,enc_auto/4b34b9_0920be26563f447a9c8c3e622c25c252~mv2.jpg" alt="Students, including a wheelchair user, with a Mercedes-Benz G-Class at a Poulton Consultancy partner venue" width="1800" height="560" fetchpriority="high">
+    <div class="logo"><img src="https://static.wixstatic.com/media/4b34b9_121dc6f96d504b299a7fe4c56eee262d~mv2.png/v1/fill/w_600,h_180,al_c,q_90,enc_auto/4b34b9_121dc6f96d504b299a7fe4c56eee262d~mv2.png" alt="Poulton Consultancy" width="600" height="180"></div>
+    <span class="ref">Kidsology Partner</span>
+  </div>
+
+  <div class="pp-head">
+    <div class="pp-id"><div class="pp-mark" aria-hidden="true">P</div><div><h2><span class="em">Poulton Consultancy</span>, our partner in Dubai</h2><div class="pp-loc">Dubai, UAE</div><span class="pp-tag">School trips, career pathways, corporate activities and sponsorship</span></div></div>
+    <p class="pp-intro">Poulton Consultancy is a Dubai education and corporate services consultancy, licensed in the Meydan Free Zone with KHDA Permit 628290. It connects schools, students and organisations with hands-on experiences at leading UAE venues, and offers the services below.</p>
+  </div>
+
+  <div class="pp-offers">
+    <div class="pp-offer">
+      <img src="https://static.wixstatic.com/media/4b34b9_c1e86b29a58b4e23911ea4189eec4208~mv2.jpeg/v1/fill/w_800,h_490,al_c,q_85,enc_auto/4b34b9_c1e86b29a58b4e23911ea4189eec4208~mv2.jpeg" alt="Students learning outdoors on a school trip" loading="lazy" width="800" height="490">
+      <h3>Educational &amp; Recreational Activities</h3>
+      <div class="pc-sub">The Path to Success</div>
+      <p>Innovative educational programmes designed to engage students through hands-on learning, from curriculum-aligned field trips to immersive learning adventures.</p>
+      <div class="pp-btns"><button class="pp-btn" type="button" data-offer="Educational & Recreational Activities">Enquire with Poulton Consultancy</button></div>
+    </div>
+    <div class="pp-offer">
+      <img src="https://poulton-referral-tracker.onrender.com/img/career-pathways.jpg" alt="Hands preparing dough on a bakery counter" loading="lazy" width="800" height="490">
+      <h3>Student Career Pathways</h3>
+      <div class="pc-sub">Mainstream &amp; Students of Determination</div>
+      <p>Comprehensive 12-week career pathway guidance programmes helping students discover their potential and navigate their educational journey towards meaningful career paths.</p>
+      <div class="pp-btns"><button class="pp-btn" type="button" data-offer="Student Career Pathways">Enquire with Poulton Consultancy</button></div>
+    </div>
+    <div class="pp-offer">
+      <img src="https://static.wixstatic.com/media/4b34b9_9dbd606c25a64808911b7328e31cf220~mv2.jpg/v1/fill/w_800,h_490,al_c,q_85,enc_auto/4b34b9_9dbd606c25a64808911b7328e31cf220~mv2.jpg" alt="A student group at an outdoor ropes course" loading="lazy" width="800" height="490">
+      <h3>Corporate Activities</h3>
+      <div class="pc-sub">Expert Guidance</div>
+      <p>Professional corporate solutions: team building, leadership development, wellbeing programmes, CSR initiatives, and milestone celebrations at premier UAE venues.</p>
+      <div class="pp-btns"><button class="pp-btn" type="button" data-offer="Corporate Activities">Enquire with Poulton Consultancy</button></div>
+    </div>
+    <div class="pp-offer">
+      <div class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></div>
+      <h3>Sponsor a School Career Pathway</h3>
+      <div class="pc-sub">Corporate Sponsorship</div>
+      <p>Support a group of students from a school of your choice to spend 12 weeks learning at leading partner venues across the UAE, at no cost to their families. Your company gains visible, meaningful impact and recognition within the school community.</p>
+      <div class="pp-btns"><button class="pp-btn" type="button" data-offer="Sponsor a School Career Pathway">Enquire with Poulton Consultancy</button></div>
+    </div>
+  </div>
+
+  <!-- Enquiry form -->
+  <section class="pp-form" id="ppForm" aria-labelledby="efTitle">
+    <div class="ef-head">
+      <div><h3 id="efTitle">Enquire with Poulton Consultancy</h3><p>Referred by Kidsology. Your details go to Poulton Consultancy, with Kidsology copied in.</p></div>
+    </div>
+    <div class="ef-body">
+      <form id="ef" novalidate>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="ef-row">
+          <div class="ef-group"><label for="f1">First name *</label><input id="f1" name="first_name" autocomplete="given-name" placeholder="Jane" required></div>
+          <div class="ef-group"><label for="f2">Last name *</label><input id="f2" name="last_name" autocomplete="family-name" placeholder="Smith" required></div>
+        </div>
+        <div class="ef-row">
+          <div class="ef-group"><label for="f3">School / Organisation *</label><input id="f3" name="organisation" autocomplete="organization" placeholder="School or organisation name" required></div>
+          <div class="ef-group"><label for="f4">Your role</label><input id="f4" name="role" placeholder="Head of Year / HR Manager"></div>
+        </div>
+        <div class="ef-row">
+          <div class="ef-group"><label for="f5">Email *</label><input id="f5" name="email" type="email" autocomplete="email" placeholder="you@school.com" required></div>
+          <div class="ef-group"><label for="f6">Phone / WhatsApp</label><input id="f6" name="phone" type="tel" autocomplete="tel" placeholder="+971 XX XXX XXXX"></div>
+        </div>
+        <div class="ef-group"><label for="f7">What are you interested in? *</label>
+          <select id="f7" name="interest" required>
+            <option value="" disabled selected>— Select —</option>
+            <option>Educational &amp; Recreational Activities</option>
+            <option>Student Career Pathways</option>
+            <option>Corporate Activities</option>
+            <option>Sponsor a School Career Pathway</option>
+            <option>General enquiry for Poulton Consultancy</option>
+          </select></div>
+        <div class="ef-group"><label for="f8">Message</label><textarea id="f8" name="message" placeholder="Tell Poulton Consultancy about your school or group: year groups, group size, preferred dates..."></textarea></div>
+        <div class="ef-submit-row"><button class="ef-submit" type="submit" id="efSubmit">Send to Poulton Consultancy</button><span class="ef-note">Referred by Kidsology. Reply within 24 hours.</span></div>
+        <div class="ef-err" id="efErr" role="alert"></div>
+      </form>
+      <div class="ef-success" id="efOk">
+        <div class="ic">&#10003;</div>
+        <h4>Thank you</h4>
+        <p id="efOkText">Your enquiry has been sent to Poulton Consultancy, referred by Kidsology. Cliff Poulton will be in touch within 24 hours.</p>
+        <a class="pp-btn" style="display:inline-flex" href="https://calendly.com/poultonconsults-info/poulton-consultancy" target="_blank" rel="noopener">Book a free 30-minute call</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="pp-contact">
+    <h3>Contact Poulton Consultancy</h3>
+    <p>Cliff Poulton, Founder</p>
+    <p>Email: <a href="mailto:info@poultonconsults.com">info@poultonconsults.com</a></p>
+    <p>Phone and WhatsApp: <a href="https://wa.me/971562748890" target="_blank" rel="noopener">+971 56 274 8890</a></p>
+    <p>Website: <a href="https://www.poultonconsults.com" target="_blank" rel="noopener">www.poultonconsults.com</a></p>
+  </div>
+
+  <div class="pp-faq">
+    <details><summary>What is Poulton Consultancy?</summary><p>A Dubai education and corporate services consultancy, licensed in the Meydan Free Zone with KHDA Permit 628290. It arranges school trips, 12-week student career pathways and corporate activities at partner venues across the UAE.</p></details>
+    <details><summary>Who are the career pathways for?</summary><p>Students aged 12 and over, in mainstream education or Students of Determination. Students attend a partner venue one day a week for 12 weeks.</p></details>
+    <details><summary>How do I book?</summary><p>Use an Enquire button on this page, email <a href="mailto:info@poultonconsults.com">info@poultonconsults.com</a>, or <a href="https://calendly.com/poultonconsults-info/poulton-consultancy" target="_blank" rel="noopener">book a free 30-minute call</a>. Enquiries from this page are referred by Kidsology.</p></details>
+  </div>
+
+  <div class="pp-general">
+    <span>Not sure which fits?</span>
+    <button class="pp-btn pp-btn-line" type="button" data-offer="General enquiry for Poulton Consultancy">General enquiry for Poulton Consultancy</button>
+    <div class="pp-dl"><button class="pp-btn pp-btn-line" type="button" id="dlPdf">Save as PDF</button><button class="pp-btn pp-btn-line" type="button" id="dlPpt">Download PowerPoint</button></div>
+  </div>
+</article>
+
+<script>
+(function(){
+  var PARTNER='kidsology', PARTNER_NAME='Kidsology';
+  // Served by the tracker (/p/kidsology) → same origin; pasted elsewhere → the live tracker
+  var API=/^\/p\//.test(location.pathname)?location.origin:'https://poulton-referral-tracker.onrender.com';
+  var FALLBACK_KEY='3231b6c6-e92c-4e45-9fbf-e4f5fb2d85d4'; // Web3Forms → info@poultonconsults.com, only if the tracker can't be reached
+  var $=function(id){return document.getElementById(id)};
+  var box=$('ppForm'), form=$('ef'), sel=$('f7');
+
+  // Tell an embedding page how tall we are (see the embed code)
+  function postHeight(){ try{ parent.postMessage({source:'poulton-partner-page',height:document.documentElement.scrollHeight},'*'); }catch(e){} }
+  window.addEventListener('load',postHeight); window.addEventListener('resize',postHeight);
+  if(window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+
+  function openForm(offer){
+    form.reset(); form.style.display=''; $('efOk').style.display='none'; $('efErr').textContent='';
+    [].forEach.call(form.querySelectorAll('.bad'),function(e){e.classList.remove('bad')});
+    var b=$('efSubmit'); b.disabled=false; b.textContent='Send to Poulton Consultancy';
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===offer){ sel.selectedIndex=i; break; } }
+    box.classList.add('open'); postHeight();
+    setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'start'}); try{$('f1').focus({preventScroll:true})}catch(e){} },60);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-offer]'); if(b){ openForm(b.getAttribute('data-offer')); }
+  });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d={}; [].forEach.call(form.elements,function(el){ if(el.name) d[el.name]=el.value.trim(); });
+    var ok=true;
+    ['first_name','last_name','organisation','email','interest'].forEach(function(n){
+      var el=form.elements[n]; var bad=!d[n]||(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d[n]));
+      el.classList.toggle('bad',bad); if(bad) ok=false;
+    });
+    if(!ok){ $('efErr').textContent='Please complete the fields marked * (and check the email address).'; return; }
+    $('efErr').textContent=''; var btn=$('efSubmit'); btn.disabled=true; btn.textContent='Sending…';
+    d.partner=PARTNER; d.direction='inbound';
+    try{ d.page_url=(document.referrer||location.href).slice(0,380); }catch(x){ d.page_url=location.href.slice(0,380); }
+    function done(ref){
+      form.style.display='none';
+      if(ref) $('efOkText').textContent='Your enquiry has been sent to Poulton Consultancy, referred by Kidsology (ref '+ref+'). Cliff Poulton will be in touch within 24 hours.';
+      $('efOk').style.display='block'; postHeight(); $('efOk').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    fetch(API+'/api/referrals',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json()})
+      .then(function(j){ if(j.success) done(j.ref); else throw new Error(j.message||'fail'); })
+      .catch(function(){
+        var f=new FormData();
+        f.append('access_key',FALLBACK_KEY); f.append('subject','Referred by '+PARTNER_NAME+': '+d.interest+' (tracker offline, please log manually)');
+        f.append('from_name',PARTNER_NAME+' website'); f.append('email',d.email); f.append('Referred by',PARTNER_NAME);
+        ['first_name','last_name','organisation','role','phone','interest','message','page_url'].forEach(function(k){ f.append(k,d[k]||'-'); });
+        fetch('https://api.web3forms.com/submit',{method:'POST',body:f}).then(function(r){return r.json()})
+          .then(function(j){ if(j.success) done(''); else throw 0; })
+          .catch(function(){ btn.disabled=false; btn.textContent='Send to Poulton Consultancy';
+            $('efErr').innerHTML='Sorry, that didn\'t send. Please email <a href="mailto:info@poultonconsults.com">info@poultonconsults.com</a> or WhatsApp +971 56 274 8890.'; });
+      });
+  });
+
+  // Downloads
+  $('dlPdf').addEventListener('click',function(){ [].forEach.call(document.querySelectorAll('details'),function(d){d.open=true}); window.print(); });
+  $('dlPpt').addEventListener('click',function(){
+    var btn=this; btn.textContent='Preparing…';
+    function build(){
+      var p=new PptxGenJS(); p.layout='LAYOUT_WIDE'; var N='1A3A5C',G='C8AA6E';
+      var s=p.addSlide(); s.background={color:N};
+      s.addText('Poulton Consultancy',{x:.6,y:2.0,w:12,h:1,fontFace:'Georgia',fontSize:40,bold:true,color:'FFFFFF'});
+      s.addText('Kidsology partner in Dubai · Meydan Free Zone · KHDA Permit 628290',{x:.6,y:3.0,w:12,h:.6,fontSize:18,color:G});
+      [].forEach.call(document.querySelectorAll('.pp-offer'),function(o){
+        var sl=p.addSlide(); sl.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:.18,fill:{color:G}});
+        sl.addText(o.querySelector('h3').textContent,{x:.6,y:.5,w:12,h:.9,fontFace:'Georgia',fontSize:30,bold:true,color:N});
+        sl.addText(o.querySelector('.pc-sub').textContent,{x:.6,y:1.35,w:12,h:.4,fontSize:16,bold:true,color:G});
+        sl.addText(o.querySelector('p').textContent,{x:.6,y:1.9,w:6,h:3,fontSize:18,color:'4A6785',valign:'top'});
+        var im=o.querySelector('img'); if(im) try{ sl.addImage({path:im.src,x:7,y:1.6,w:5.7,h:3.5,sizing:{type:'cover',w:5.7,h:3.5}}); }catch(e){}
+        sl.addText('Enquire: info@poultonconsults.com · +971 56 274 8890 · Referred by Kidsology',{x:.6,y:6.6,w:12,h:.5,fontSize:13,color:N});
+      });
+      return p.writeFile({fileName:'Poulton-Consultancy-services.pptx'});
+    }
+    function finish(){ btn.textContent='Download PowerPoint'; }
+    if(window.PptxGenJS){ build().then(finish,finish); return; }
+    var sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+    sc.onload=function(){ build().then(finish,finish); }; sc.onerror=finish; document.head.appendChild(sc);
+  });
+})();
+</script>
+</body>
+</html>
