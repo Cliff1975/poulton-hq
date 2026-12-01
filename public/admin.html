@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Referral Tracker | Poulton Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b900:#1a3a5c;--b700:#2c4f73;--b500:#4a6785;--gold:#c8aa6e;--gold-l:#d4be7f;--white:#fff;--off:#f8f9fa;--text:#2d3748;--line:#e6e9ef;--shadow:0 4px 15px rgba(0,0,0,.1);--shadow-h:0 8px 25px rgba(0,0,0,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--off);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--b900)}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+.top{background:var(--b900);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+.top h1{color:#fff;font-size:20px}.top h1 em{color:var(--gold)}
+.top .sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{background:var(--gold);color:var(--b900);border-color:var(--gold)}
+.top a{color:#cfd8e3;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);border-top:3px solid var(--gold)}
+.kpi .n{font-family:'Playfair Display',serif;font-size:30px;color:var(--b900);font-weight:700;line-height:1}
+.kpi .l{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--b500);margin-top:6px;font-weight:600}
+.kpi.warn{border-top-color:#d97706}.kpi.warn .n{color:#b45309}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input,.bar select{padding:9px 11px;border:1.5px solid #d9cba6;border-radius:8px;background:#fff;min-width:0}
+.bar input{flex:1 1 200px}
+.btn{background:var(--b900);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--b700)}
+.btn.gold{background:var(--gold);color:var(--b900)}.btn.gold:hover{background:var(--gold-l)}
+.btn.line{background:#fff;color:var(--b900);border:1.5px solid var(--b900)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.red{background:#fff;color:#c53030;border:1.5px solid #f1b5b5}
+.exports{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.card{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--b900);color:#fff;text-align:left;padding:10px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:600;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:#fbf8f1}
+.muted{color:var(--b500);font-size:12px}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:#eef2f7;color:var(--b900)}
+.pill.sent{background:#e8f0fb;color:#1e4e8c}.pill.await{background:#fff3e0;color:#b45309}.pill.contact{background:#eaf6ee;color:#25643a}
+.pill.meet{background:#efe9fb;color:#5b3fa0}.pill.won{background:#d9f2e0;color:#17602f}.pill.lost{background:#f6e7e7;color:#9b2c2c}.pill.recv{background:#f4efe2;color:#7a5f22}
+.dir{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.dir-out{color:#1e4e8c}.dir-in{color:#7a5f22}
+.fu{font-size:12px}.fu.due{color:#b45309;font-weight:700}
+.empty{padding:40px;text-align:center;color:var(--b500)}
+/* mobile: table rows become cards */
+@media(max-width:760px){
+  thead{display:none}table,tbody,tr,td{display:block;width:100%}
+  tr.row{border-bottom:8px solid var(--off);padding:6px 0}
+  td{border:0;padding:4px 14px}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--b500);font-weight:700}
+  .exports{margin-left:0}
+}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(15,28,46,.5);opacity:0;visibility:hidden;transition:.2s;z-index:40}
+.ov.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:520px;max-width:100vw;background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+.drawer.on{transform:none}
+.dh{background:var(--b900);color:#fff;padding:18px 20px;display:flex;gap:10px;align-items:flex-start;border-bottom:3px solid var(--gold)}
+.dh h2{color:#fff;font-size:20px}.dh .x{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;width:34px;height:34px;border-radius:8px;font-size:18px;cursor:pointer}
+.db{padding:18px 20px;overflow-y:auto;flex:1}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin-bottom:16px}
+.kv div:nth-child(odd){color:var(--b500);font-size:12px;text-transform:uppercase;letter-spacing:.8px;padding-top:2px}
+.kv div:nth-child(even){word-break:break-word;white-space:pre-wrap}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--b900);margin:12px 0 5px}
+.in{width:100%;padding:10px 12px;border:1.5px solid #d9cba6;border-radius:8px;background:#fff;font-size:16px}
+.in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,170,110,.15)}
+textarea.in{min-height:90px;resize:vertical}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tl{border-left:2px solid var(--gold);margin:8px 0 0 6px;padding-left:14px}
+.tl div{margin-bottom:10px;font-size:13px}.tl b{color:var(--b900)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:22px;max-width:760px}
+.panel h2{font-size:24px;margin-bottom:4px}.panel p.lead{color:var(--b500);margin-bottom:10px}
+.seg{display:flex;border:1.5px solid var(--b900);border-radius:9px;overflow:hidden;margin:12px 0}
+.seg button{flex:1;padding:10px;border:0;background:#fff;color:var(--b900);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--b900);color:#fff}
+.ptable td,.ptable th{white-space:normal}
+.ptable input{width:100%;padding:8px 9px;border:1.5px solid #d9cba6;border-radius:7px;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--b900);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow-h);z-index:60;opacity:0;transition:.25s;pointer-events:none;border-left:4px solid var(--gold);max-width:90vw}
+.toast.on{opacity:1}
+.banner{background:#fff3e0;border:1px solid var(--gold);color:#7a4b08;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}
+.hide{display:none!important}
+@media print{
+  .top,.bar,.drawer,.ov,.toast,.noprint{display:none!important}
+  body{background:#fff}.card,.kpi{box-shadow:none;border:1px solid #ddd}
+  th{background:#1a3a5c!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-head{display:block!important}
+}
+.print-head{display:none;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Referral <em>Tracker</em></h1>
+  <nav class="tabs">
+    <button class="tab on" data-t="refs">Referrals</button>
+    <button class="tab" data-t="manual">Log an introduction</button>
+    <button class="tab" data-t="partners">Partners</button>
+  </nav>
+  <span class="sp"></span>
+  <a href="/logout">Sign out</a>
+</header>
+
+<main>
+  <div id="mailBanner" class="banner hide"></div>
+
+  <!-- REFERRALS -->
+  <section id="t-refs">
+    <div class="print-head"><h2>Poulton Consultancy · Referral Report</h2><div class="muted" id="printDate"></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="bar">
+      <input id="fq" type="search" placeholder="Search name, school, email, ref…">
+      <select id="fp"><option value="">All partners</option></select>
+      <select id="fs"><option value="">All statuses</option></select>
+      <select id="fd"><option value="">Both directions</option><option value="outbound">Sent to partners</option><option value="inbound">From partners to me</option></select>
+      <div class="exports noprint">
+        <button class="btn line sm" id="xCsv">Excel (CSV)</button>
+        <button class="btn line sm" id="xPdf">PDF</button>
+        <button class="btn line sm" id="xPpt">PowerPoint</button>
+        <button class="btn line sm" id="xHtml">HTML</button>
+        <button class="btn gold sm" id="runFu" title="Send any follow-ups that are due now">Send due follow-ups</button>
+      </div>
+    </div>
+    <div class="card"><table>
+      <thead><tr><th>Date</th><th>Ref</th><th>Partner</th><th>Contact</th><th>Interest</th><th>Status</th><th>Follow-up</th></tr></thead>
+      <tbody id="rows"></tbody></table>
+      <div id="empty" class="empty hide">No referrals match.</div>
+    </div>
+  </section>
+
+  <!-- MANUAL -->
+  <section id="t-manual" class="hide">
+    <div class="panel">
+      <h2>Log an introduction</h2>
+      <p class="lead">For introductions you make yourself by email. Choose whether you've already sent it, or want the tracker to send it now. Either way it's logged and the partner gets the automatic follow-up.</p>
+      <div class="seg"><button type="button" class="on" data-m="log">I already sent the email</button><button type="button" data-m="send">Send the introduction from here</button></div>
+      <form id="mf">
+        <label class="f">Partner *</label><select class="in" name="partner" id="mPartner" required></select>
+        <div class="grid2">
+          <div><label class="f">First name</label><input class="in" name="first_name"></div>
+          <div><label class="f">Last name</label><input class="in" name="last_name"></div>
+          <div><label class="f">School / Organisation *</label><input class="in" name="organisation" required></div>
+          <div><label class="f">Role</label><input class="in" name="role"></div>
+          <div><label class="f">Email <span class="sendonly">*</span></label><input class="in" name="email" type="email"></div>
+          <div><label class="f">Phone / WhatsApp</label><input class="in" name="phone"></div>
+        </div>
+        <label class="f">Interested in</label><input class="in" name="interest" placeholder="e.g. Programmes for schools">
+        <div class="logonly"><label class="f">Date you sent the introduction</label><input class="in" type="date" name="sent_date" id="mDate"></div>
+        <div class="sendonly hide">
+          <label class="f">Email subject</label><input class="in" name="intro_subject" id="mSubj">
+          <label class="f">Email message (goes to the contact and the partner, with you in copy)</label>
+          <textarea class="in" name="intro_body" id="mBody" style="min-height:180px"></textarea>
+        </div>
+        <label class="f">Private notes (only you see these)</label><textarea class="in" name="notes"></textarea>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" name="followup_enabled" checked> Send the partner a follow-up after <span class="fuDays">7</span> days</label>
+        <div class="acts"><button class="btn gold" type="submit" id="mSubmit">Log introduction</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="t-partners" class="hide">
+    <div class="panel" style="max-width:none">
+      <h2>Partners</h2>
+      <p class="lead">Referrals go <b>To</b> the partner email, with <span id="pEmail">info@poultonconsults.com</span> in copy. Add extra people to copy in the CC column. Separate several addresses with commas.</p>
+      <div style="overflow-x:auto"><table class="ptable"><thead><tr><th>Partner</th><th>Code</th><th>Email (To)</th><th>Also copy (CC)</th><th>Active</th><th></th></tr></thead><tbody id="prow"></tbody></table></div>
+      <div class="acts"><button class="btn line" id="addP">+ Add partner</button><button class="btn line" id="testMail">Send me a test email</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr" aria-modal="true" role="dialog">
+  <div class="dh"><div><div class="muted" style="color:var(--gold)" id="dRef"></div><h2 id="dTitle"></h2></div><button class="x" id="dX" aria-label="Close">×</button></div>
+  <div class="db" id="dBody"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let META={}, REFS=[], PARTNERS=[], mode='log';
+const api=async(u,o={})=>{const r=await fetch('/api/admin'+u,{headers:{'Content-Type':'application/json'},...o,body:o.body?JSON.stringify(o.body):undefined});
+  if(r.status===401){location.href='/login';throw new Error('auth')} const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||('Error '+r.status)); return j;};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)};
+const fmt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Dubai'}):'';
+const fmtT=d=>d?new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'}):'';
+const pillCls=s=>({'Sent to partner':'sent','Awaiting partner email':'await','Partner in contact':'contact','Meeting booked':'meet','Won':'won','Not proceeding':'lost','Closed':'lost','Received by Poulton':'recv'}[s]||'');
+const name=r=>[r.first_name,r.last_name].filter(Boolean).join(' ');
+function fuText(r){
+  if(r.direction!=='outbound') return '<span class="muted">—</span>';
+  if(r.followup_sent_at) return '<span class="fu">Sent '+fmt(r.followup_sent_at)+'</span>';
+  if(!r.followup_enabled) return '<span class="muted">Off</span>';
+  const pt=PARTNERS.find(p=>p.key===r.partner_key); if(!pt||!pt.email) return '<span class="fu due">Needs partner email</span>';
+  if(r.followup_due_at){const due=new Date(r.followup_due_at)<=new Date();return '<span class="fu'+(due?' due':'')+'">'+(due?'Due now':'Due '+fmt(r.followup_due_at))+'</span>'}
+  return '<span class="muted">—</span>';
+}
+
+/* tabs */
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));['refs','manual','partners'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));});
+
+async function load(){
+  [META,REFS,PARTNERS]=await Promise.all([api('/meta'),api('/referrals'),api('/partners')]);
+  $$('.fuDays').forEach(e=>e.textContent=META.followupDays); $('#pEmail').textContent=META.poultonEmail;
+  if(/TEST MODE/.test(META.mailer)){ $('#mailBanner').textContent='Email is not connected yet: referrals are being saved but no emails are going out. Add RESEND_API_KEY (or SMTP settings) in Render, then redeploy.'; $('#mailBanner').classList.remove('hide'); }
+  const pOpts=PARTNERS.map(p=>`<option value="${esc(p.key)}">${esc(p.name)}</option>`).join('');
+  const keep=$('#fp').value; $('#fp').innerHTML='<option value="">All partners</option>'+pOpts; $('#fp').value=keep;
+  $('#mPartner').innerHTML='<option value="">Choose a partner…</option>'+PARTNERS.filter(p=>p.active).map(p=>`<option value="${esc(p.key)}">${esc(p.name)}${p.email?'':' (no email yet)'}</option>`).join('');
+  const ks=$('#fs').value; $('#fs').innerHTML='<option value="">All statuses</option>'+META.statuses.map(s=>`<option>${esc(s)}</option>`).join(''); $('#fs').value=ks;
+  render(); renderPartners();
+}
+function filtered(){
+  const q=$('#fq').value.toLowerCase(), p=$('#fp').value, s=$('#fs').value, d=$('#fd').value;
+  return REFS.filter(r=>(!p||r.partner_key===p)&&(!s||r.status===s)&&(!d||r.direction===d)&&
+    (!q||[r.ref,r.first_name,r.last_name,r.organisation,r.email,r.interest,r.partner_name].join(' ').toLowerCase().includes(q)));
+}
+function render(){
+  const rows=filtered(), now=new Date(), m0=new Date(now.getFullYear(),now.getMonth(),1);
+  const out=REFS.filter(r=>r.direction==='outbound');
+  const k=[['Total referrals',REFS.length],['This month',REFS.filter(r=>new Date(r.created_at)>=m0).length],
+    ['Sent to partners',out.length],['From partners',REFS.length-out.length],
+    ['Awaiting partner reply',out.filter(r=>r.status==='Sent to partner').length],
+    ['Follow-ups due',out.filter(r=>r.followup_due_at&&new Date(r.followup_due_at)<=now&&(PARTNERS.find(p=>p.key===r.partner_key)||{}).email).length,'warn'],
+    ['Won',REFS.filter(r=>r.status==='Won').length]];
+  if(REFS.some(r=>r.status==='Awaiting partner email')) k.splice(5,0,['Need partner email',REFS.filter(r=>r.status==='Awaiting partner email').length,'warn']);
+  $('#kpis').innerHTML=k.map(([l,n,c])=>`<div class="kpi ${c||''}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  $('#rows').innerHTML=rows.map(r=>`<tr class="row" data-id="${r.id}">
+    <td data-l="Date">${fmt(r.created_at)}<div class="dir ${r.direction==='outbound'?'dir-out':'dir-in'}">${r.direction==='outbound'?'→ To partner':'← To me'}${r.source==='manual'?' · manual':''}</div></td>
+    <td data-l="Ref" class="muted">${esc(r.ref)}</td>
+    <td data-l="Partner"><b>${esc(r.partner_name)}</b></td>
+    <td data-l="Contact">${esc(name(r))}<div class="muted">${esc(r.organisation)}</div></td>
+    <td data-l="Interest">${esc(r.interest)}</td>
+    <td data-l="Status"><span class="pill ${pillCls(r.status)}">${esc(r.status)}</span>${r.email_error?'<div class="muted" style="color:#c53030">Email failed</div>':''}</td>
+    <td data-l="Follow-up">${fuText(r)}</td></tr>`).join('');
+  $('#empty').classList.toggle('hide',rows.length>0);
+}
+['#fq','#fp','#fs','#fd'].forEach(s=>$(s).addEventListener('input',render));
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr.row');if(tr)openDrawer(+tr.dataset.id)});
+
+/* drawer */
+async function openDrawer(id){
+  const r=REFS.find(x=>x.id===id); if(!r) return;
+  $('#dRef').textContent=r.ref+' · '+(r.direction==='outbound'?'Referred to partner':'Enquiry from partner site');
+  $('#dTitle').textContent=(name(r)||r.organisation)+' → '+r.partner_name;
+  const kv=[['Partner',r.partner_name],['Source',r.source],['Name',name(r)],['Organisation',r.organisation],['Role',r.role],['Email',r.email],['Phone',r.phone],['Interest',r.interest],['Message',r.message],['Sent',fmtT(r.sent_at)],['Page',r.page_url]].filter(([,v])=>v);
+  $('#dBody').innerHTML=`<div class="kv">${kv.map(([a,b])=>`<div>${a}</div><div>${a==='Email'?`<a href="mailto:${esc(b)}">${esc(b)}</a>`:esc(b)}</div>`).join('')}</div>
+    <label class="f">Status</label><select class="in" id="dStatus">${META.statuses.map(s=>`<option ${s===r.status?'selected':''}>${esc(s)}</option>`).join('')}</select>
+    ${r.direction==='outbound'?`<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="dFu" ${r.followup_enabled?'checked':''}> Automatic ${META.followupDays}-day follow-up ${r.followup_sent_at?'(sent '+fmt(r.followup_sent_at)+')':(r.followup_due_at?'(due '+fmt(r.followup_due_at)+')':'')}</label>`:''}
+    <label class="f">Private notes</label><textarea class="in" id="dNotes">${esc(r.notes)}</textarea>
+    <div class="acts"><button class="btn gold" id="dSave">Save</button>
+      ${r.direction==='outbound'?'<button class="btn line" id="dFuNow">Send follow-up now</button>':''}
+      <button class="btn line" id="dResend">${r.status==='Awaiting partner email'?'Send to partner':'Re-send email'}</button>
+      <button class="btn red" id="dDel">Delete</button></div>
+    ${r.email_error?`<div class="banner">Last email error: ${esc(r.email_error)}</div>`:''}
+    <h3 style="font-size:17px;margin-top:10px">History</h3><div class="tl" id="dTl"><div class="muted">Loading…</div></div>`;
+  $('#ov').classList.add('on');$('#dr').classList.add('on');
+  $('#dSave').onclick=async()=>{await api('/referrals/'+id,{method:'PATCH',body:{status:$('#dStatus').value,notes:$('#dNotes').value,followup_enabled:$('#dFu')?$('#dFu').checked:undefined}});toast('Saved');await reload(id)};
+  if($('#dFuNow'))$('#dFuNow').onclick=async()=>{if(!confirm('Send the follow-up email to '+r.partner_name+' now?'))return;try{await api('/referrals/'+id+'/followup',{method:'POST'});toast('Follow-up sent');await reload(id)}catch(e){toast(e.message)}};
+  $('#dResend').onclick=async()=>{if(!confirm('Send the referral email again?'))return;try{await api('/referrals/'+id+'/resend',{method:'POST'});toast('Email sent');await reload(id)}catch(e){toast(e.message)}};
+  $('#dDel').onclick=async()=>{if(!confirm('Delete this referral and its history? This cannot be undone.'))return;await api('/referrals/'+id,{method:'DELETE'});closeDrawer();toast('Deleted');await load()};
+  const ev=await api('/referrals/'+id+'/events');
+  $('#dTl').innerHTML=ev.map(e=>`<div><b>${esc(fmtT(e.at))}</b> · ${esc(e.detail||e.type)}</div>`).join('')||'<div class="muted">No history</div>';
+}
+async function reload(id){await load();openDrawer(id)}
+function closeDrawer(){$('#ov').classList.remove('on');$('#dr').classList.remove('on')}
+$('#dX').onclick=closeDrawer;$('#ov').onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+/* follow-ups */
+$('#runFu').onclick=async()=>{const r=await api('/run-followups',{method:'POST'});toast(r.due?`${r.sent} of ${r.due} follow-ups sent`:'No follow-ups are due');load()};
+
+/* manual */
+$('#mDate').value=new Date().toISOString().slice(0,10);
+$$('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.sendonly').forEach(e=>e.classList.toggle('hide',mode!=='send'));$$('.logonly').forEach(e=>e.classList.toggle('hide',mode!=='log'));
+  $('#mSubmit').textContent=mode==='send'?'Send introduction & log':'Log introduction';fillIntro();});
+function fillIntro(){
+  if(mode!=='send')return; const f=$('#mf'); const p=PARTNERS.find(x=>x.key===f.partner.value);
+  const who=f.first_name.value||'there', org=f.organisation.value, pn=p?p.name:'[partner]';
+  if(!$('#mBody').dataset.edited){
+    $('#mBody').value=`Dear ${who} and the ${pn} team,\n\nI'd like to introduce you to each other.\n\n${who}${org?' at '+org:''} is interested in ${f.interest.value||'[interest]'}, and ${pn} is one of Poulton Consultancy's trusted partners in this area.\n\nI'll let you take it from here. ${pn}, please reply to all so I stay in the loop.\n\nKind regards,\nCliff Poulton`;
+  }
+  if(!$('#mSubj').dataset.edited) $('#mSubj').value=`Introduction: ${org||who} and ${pn}`;
+}
+$('#mBody').addEventListener('input',()=>$('#mBody').dataset.edited=1);$('#mSubj').addEventListener('input',()=>$('#mSubj').dataset.edited=1);
+$('#mf').addEventListener('input',e=>{if(!['intro_body','intro_subject'].includes(e.target.name))fillIntro()});
+$('#mf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=Object.fromEntries(new FormData(f));b.mode=mode;b.followup_enabled=f.followup_enabled.checked;
+  const btn=$('#mSubmit');btn.disabled=true;try{const r=await api('/manual',{method:'POST',body:b});toast((mode==='send'?'Introduction sent and logged: ':'Logged: ')+r.ref);
+  f.reset();$('#mDate').value=new Date().toISOString().slice(0,10);delete $('#mBody').dataset.edited;delete $('#mSubj').dataset.edited;await load();}catch(err){toast(err.message)}btn.disabled=false};
+
+/* partners */
+function renderPartners(){
+  $('#prow').innerHTML=PARTNERS.map(p=>`<tr data-k="${esc(p.key)}"><td data-l="Partner"><input value="${esc(p.name)}" data-f="name"></td>
+    <td data-l="Code" style="width:80px"><input value="${esc(p.code)}" data-f="code" maxlength="6"></td>
+    <td data-l="Email (To)"><input value="${esc(p.email)}" data-f="email" placeholder="partner@company.com"></td>
+    <td data-l="Also copy"><input value="${esc(p.cc)}" data-f="cc" placeholder="optional"></td>
+    <td data-l="Active" style="width:70px"><input type="checkbox" data-f="active" ${p.active?'checked':''} style="width:auto"></td>
+    <td><button class="btn sm psave">Save</button><div class="muted">key: ${esc(p.key)}</div></td></tr>`).join('');
+}
+$('#prow').addEventListener('click',async e=>{if(!e.target.classList.contains('psave'))return;const tr=e.target.closest('tr'),b={};
+  tr.querySelectorAll('[data-f]').forEach(i=>b[i.dataset.f]=i.type==='checkbox'?i.checked:i.value.trim());
+  try{await api('/partners/'+tr.dataset.k,{method:'PUT',body:b});toast('Partner saved');const waiting=REFS.filter(r=>r.partner_key===tr.dataset.k&&r.status==='Awaiting partner email').length;
+    if(waiting&&b.email)toast(waiting+' referral(s) were waiting for this email: open each and press "Send to partner"');await load()}catch(err){toast(err.message)}});
+$('#addP').onclick=async()=>{const n=prompt('Partner name');if(!n)return;const key=n.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20);const email=prompt('Partner email (To)','')||'';
+  try{await api('/partners/'+key,{method:'PUT',body:{name:n,code:key.slice(0,3).toUpperCase(),email,cc:'',active:true}});toast('Added. Website key: '+key);load()}catch(e){toast(e.message)}};
+$('#testMail').onclick=async()=>{try{await api('/test-email',{method:'POST'});toast('Test email sent to '+META.poultonEmail)}catch(e){toast(e.message)}};
+
+/* exports */
+const exportRows=()=>filtered().map(r=>({Date:fmt(r.created_at),Ref:r.ref,Direction:r.direction==='outbound'?'Poulton → Partner':'Partner → Poulton',Source:r.source,Partner:r.partner_name,
+  Name:name(r),Organisation:r.organisation,Role:r.role,Email:r.email,Phone:r.phone,Interest:r.interest,Status:r.status,'Sent':fmt(r.sent_at),'Follow-up sent':fmt(r.followup_sent_at),Notes:r.notes}));
+const dl=(blob,fn)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+const stamp=()=>new Date().toISOString().slice(0,10);
+$('#xCsv').onclick=()=>{const rows=exportRows();if(!rows.length)return toast('Nothing to export');const h=Object.keys(rows[0]);
+  const csv=[h,...rows.map(r=>h.map(k=>r[k]))].map(a=>a.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  dl(new Blob(['﻿'+csv],{type:'text/csv'}),`poulton-referrals-${stamp()}.csv`)};
+$('#xPdf').onclick=()=>{$('#printDate').textContent='Generated '+new Date().toLocaleString('en-GB');window.print()};
+$('#xHtml').onclick=()=>{const rows=exportRows();const h=rows.length?Object.keys(rows[0]):[];
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poulton Consultancy Referral Report</title>
+  <style>body{font-family:Arial,sans-serif;color:#2d3748;margin:20px}h1{color:#1a3a5c;font-family:Georgia,serif}.k{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.k div{border-top:3px solid #c8aa6e;background:#f8f9fa;padding:10px 14px;border-radius:8px}.k b{font-size:24px;color:#1a3a5c;display:block}
+  .w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{background:#1a3a5c;color:#fff;text-align:left;padding:8px}td{border-bottom:1px solid #e2e8f0;padding:8px;vertical-align:top}</style></head>
+  <body><h1>Referral Report</h1><div>Poulton Consultancy · ${new Date().toLocaleDateString('en-GB')}</div><div class="k">${$$('.kpi').map(k=>`<div><b>${k.querySelector('.n').textContent}</b>${k.querySelector('.l').textContent}</div>`).join('')}</div>
+  <div class="w"><table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${h.map(x=>`<td>${esc(r[x])}</td>`).join('')}</tr>`).join('')}</table></div></body></html>`;
+  dl(new Blob([html],{type:'text/html'}),`poulton-referrals-${stamp()}.html`)};
+$('#xPpt').onclick=async()=>{
+  if(!window.PptxGenJS) return toast('PowerPoint tool still loading, try again in a moment');
+  const p=new PptxGenJS();p.layout='LAYOUT_WIDE';const N='1A3A5C',G='C8AA6E';
+  let s=p.addSlide();s.background={color:N};s.addText('Referral Report',{x:.6,y:2.2,w:12,h:1,fontFace:'Georgia',fontSize:40,bold:true,color:'FFFFFF'});
+  s.addText('Poulton Consultancy · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),{x:.6,y:3.2,w:12,h:.6,fontSize:18,color:G});
+  s=p.addSlide();s.addText('At a glance',{x:.5,y:.3,w:12,h:.7,fontFace:'Georgia',fontSize:28,bold:true,color:N});
+  $$('.kpi').forEach((k,i)=>{const x=.5+(i%4)*3.1,y=1.3+Math.floor(i/4)*2;s.addShape(p.ShapeType.rect,{x,y,w:2.9,h:1.7,fill:{color:'F8F9FA'},line:{color:G,width:1}});
+    s.addText(k.querySelector('.n').textContent,{x,y:y+.15,w:2.9,h:.9,align:'center',fontFace:'Georgia',fontSize:36,bold:true,color:N});
+    s.addText(k.querySelector('.l').textContent,{x,y:y+1,w:2.9,h:.5,align:'center',fontSize:12,color:'4A6785'});});
+  const by={};filtered().forEach(r=>{by[r.partner_name]=by[r.partner_name]||{t:0,o:0,w:0};by[r.partner_name].t++;if(r.status==='Sent to partner')by[r.partner_name].o++;if(r.status==='Won')by[r.partner_name].w++;});
+  s=p.addSlide();s.addText('By partner',{x:.5,y:.3,w:12,h:.7,fontFace:'Georgia',fontSize:28,bold:true,color:N});
+  const hd=['Partner','Referrals','Awaiting reply','Won'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:N}}}));
+  s.addTable([hd,...Object.entries(by).map(([k,v])=>[k,String(v.t),String(v.o),String(v.w)])],{x:.5,y:1.2,w:12.3,fontSize:14,border:{type:'solid',color:'E2E8F0',pt:1}});
+  const rows=filtered().slice(0,60);
+  for(let i=0;i<rows.length;i+=12){s=p.addSlide();s.addText('Referrals'+(rows.length>12?` (${i+1}–${Math.min(i+12,rows.length)})`:''),{x:.5,y:.3,w:12,h:.6,fontFace:'Georgia',fontSize:24,bold:true,color:N});
+    const h2=['Date','Partner','Contact','Organisation','Interest','Status'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:N}}}));
+    s.addTable([h2,...rows.slice(i,i+12).map(r=>[fmt(r.created_at),r.partner_name,name(r),r.organisation||'',r.interest||'',r.status])],{x:.4,y:1.1,w:12.5,fontSize:11,border:{type:'solid',color:'E2E8F0',pt:1},colW:[1.4,1.9,2,2.6,2.6,2]});}
+  await p.writeFile({fileName:`poulton-referrals-${stamp()}.pptx`});};
+
+load().catch(e=>toast(e.message));
+setInterval(()=>{if(!$('#dr').classList.contains('on'))load().catch(()=>{})},120000);
+})();
+</script>
+</body>
+</html>

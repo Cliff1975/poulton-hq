@@ -1,0 +1,19 @@
+{
+  "name": "poulton-referral-tracker",
+  "version": "1.0.0",
+  "description": "Poulton Consultancy partner referral tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.2",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
